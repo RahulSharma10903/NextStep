@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Notification</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+        }
+        body{
+            font-family:Arial, sans-serif;
+            padding: 20px;
+        }
+        .button{
+            background-color: #007bff;
+            color:white;
+            height: 30px;
+            width: 120px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: flex;
+            font-weight: bold;
+            font-size: 12px;
+            box-shadow: 0px 4px 8px rgba(0, 0,0, 0.2);
+            align-items: center;
+            justify-content: center;
+            transition: 0.5s;
+        }
+        .button:hover{
+            cursor: pointer;
+            background-color: #9ec2e9;
+            color: black;
+        }
+        .logo{
+            margin-top:40px;
+            display:flex;
+            align-items:center;
+            width:100%
+        }
+        .logo img{
+        width:100%;
+        }
+
+    </style>
+</head>
+<body>
+<p>Hi Candidate,</p>
+<p>Your upcoming exam has been scheduled successfully. Please find the details below:</p>
+<br/>
+<ul>
+    <li><Strong>Exam Name: </Strong><span th:text="${examName}"></span></li>
+    <li><Strong>Exam Date: </Strong><span th:text="${examDate}"></span></li>
+    <li><Strong>Exam Time: </Strong><span th:text="${examTime}"></span></li>
+    <li><Strong>Duration: </Strong><span th:text="${duration}"></span>Minutes</li>
+    <li><Strong>Exam Key: </Strong><span th:text="${examKey}"></span></li>
+</ul>
+<br/>
+<div>
+    Click on the button to start the exam:
+    <a th:href="${examLink}" class="button">Start Exam</a>
+</div>
+<br/>
+<p>If button is not working, <a th:href="${examLink}">Click Here</a></p>
+<br/>
+<strong>Guidelines:</strong>
+<ul>
+    <li>The Laptop/Desktop being used for the assessment.</li>
+    <li>Laptop/Desktop should be connected with the stable internet connection.</li>
+</ul>
+<br/>
+<strong>Note:</strong>
+<p>Please ensure you join the exam on time. If you fail to participate in the exam, it will not be rescheduled. And, if
+    you are found to be engaged in any act of fraud, you assessments will be auto-submit.</p>
+<p>Stay tuned for more details about this assessment.</p>
+<br/>
+<p>Best of luck! <br/> Team NextStep</p>
+<div class="logo" >
+    <img src="cid:logoImage" alt="logo" style="height:60px;"/>
+</div>
+</body>
+</html>
